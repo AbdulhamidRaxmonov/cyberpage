@@ -1,287 +1,395 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>CyberAcademy | Kiberxavfsizlik Kursi</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 </head>
 <body>
 
-  <!-- Matrix rain canvas -->
+  <!-- Background layers -->
   <canvas id="matrix"></canvas>
-
-  <!-- Floating particles -->
+  <div class="aurora"></div>
+  <div class="noise"></div>
   <div class="particles" id="particles"></div>
 
-  <!-- HEADER -->
-  <header class="header">
-    <div class="logo">
-      <span class="logo-icon">🛡️</span>
-      <span class="logo-text">Cyber<span class="accent">Academy</span></span>
+  <!-- ── NAVBAR ── -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-mark">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L4 7v8c0 5.55 4.27 10.74 10 12 5.73-1.26 10-6.45 10-12V7L14 2z" fill="url(#lg1)" opacity="0.9"/>
+            <path d="M10 14l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="lg1" x1="4" y1="2" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00ff88"/>
+                <stop offset="1" stop-color="#00b4d8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span>Cyber<b>Academy</b></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">Kurs</a>
+        <a href="#curriculum">Dastur</a>
+        <a href="#register">Ariza</a>
+      </nav>
+      <a href="#register" class="nav-cta">Ro'yxatdan o'tish →</a>
+      <button class="burger" id="burger" aria-label="menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <nav class="nav">
-      <a href="#about">Kurs haqida</a>
-      <a href="#features">Nimalar o'rganasiz</a>
-      <a href="#register">Ro'yxatdan o'tish</a>
-    </nav>
+    <!-- mobile drawer -->
+    <div class="drawer" id="drawer">
+      <a href="#about" class="drawer-link">Kurs haqida</a>
+      <a href="#curriculum" class="drawer-link">O'quv dasturi</a>
+      <a href="#register" class="drawer-link">Ro'yxatdan o'tish</a>
+    </div>
   </header>
 
-  <!-- HERO SECTION -->
+
+  <!-- ── HERO ── -->
   <section class="hero">
-    <div class="hero-content">
-      <div class="badge">
-        <span class="badge-dot"></span>
-        Yangi guruh boshlanyapti — 2024
+    <div class="hero-left">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span class="pill-text">Yangi guruh — 2024</span>
       </div>
-      <h1 class="hero-title">
-        <span class="glitch" data-text="KIBERXAVFSIZLIK">KIBERXAVFSIZLIK</span>
-        <br/>
-        <span class="sub-title">Professional Kursi</span>
+
+      <h1 class="h1">
+        <span class="line-wrap"><span class="reveal-line">Kiberxavfsizlik</span></span>
+        <span class="line-wrap gradient-text"><span class="reveal-line">Professional</span></span>
+        <span class="line-wrap"><span class="reveal-line">Kursi</span></span>
       </h1>
-      <p class="hero-desc">
-        Haqiqiy xakerlardan himoyalanishni o'rganing. Ethical hacking, network security, 
-        penetration testing — barchasini amalda o'rganing.
+
+      <p class="hero-sub">
+        Ethical hacking, penetration testing va network security — 
+        barchasini real muhitda, tajribali mentorlar bilan o'rganing.
       </p>
-      <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-num">500+</span>
-          <span class="stat-label">Bitiruvchi</span>
+
+      <div class="hero-actions">
+        <a href="#register" class="btn-primary">
+          <span>Hoziroq ro'yxatdan o'tish</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#curriculum" class="btn-ghost">O'quv dasturi →</a>
+      </div>
+
+      <div class="counters">
+        <div class="counter-item">
+          <span class="counter-val" data-target="500">0</span><span class="counter-suffix">+</span>
+          <span class="counter-label">Bitiruvchi</span>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num">3 oy</span>
-          <span class="stat-label">Kurs davomiyligi</span>
+        <div class="counter-sep"></div>
+        <div class="counter-item">
+          <span class="counter-val" data-target="3">0</span><span class="counter-suffix"> oy</span>
+          <span class="counter-label">Davomiylik</span>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num">100%</span>
-          <span class="stat-label">Amaliyot</span>
+        <div class="counter-sep"></div>
+        <div class="counter-item">
+          <span class="counter-val" data-target="100">0</span><span class="counter-suffix">%</span>
+          <span class="counter-label">Amaliyot</span>
         </div>
       </div>
-      <a href="#register" class="cta-btn">
-        <span>Ro'yxatdan o'tish</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
     </div>
-    <div class="hero-visual">
-      <div class="shield-wrapper">
-        <div class="shield-ring ring-1"></div>
-        <div class="shield-ring ring-2"></div>
-        <div class="shield-ring ring-3"></div>
-        <div class="shield-icon">🛡️</div>
-        <div class="orbit-dot dot-1"></div>
-        <div class="orbit-dot dot-2"></div>
-        <div class="orbit-dot dot-3"></div>
+
+    <div class="hero-right">
+      <div class="orb-scene">
+        <div class="orb-glow"></div>
+        <div class="orb-ring r1"></div>
+        <div class="orb-ring r2"></div>
+        <div class="orb-ring r3"></div>
+        <div class="orb-core">
+          <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
+            <circle cx="45" cy="45" r="42" stroke="rgba(0,255,136,0.15)" stroke-width="1.5"/>
+            <path d="M45 10L15 26v22c0 16.6 12.8 32.2 30 36 17.2-3.8 30-19.4 30-36V26L45 10z" fill="url(#shieldGrad)" opacity="0.95"/>
+            <path d="M33 45l9 9 15-15" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="shieldGrad" x1="15" y1="10" x2="75" y2="80" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00ff88"/>
+                <stop offset="0.5" stop-color="#00b4d8"/>
+                <stop offset="1" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="orb-tag tag-1"><span>🔐 Encryption</span></div>
+        <div class="orb-tag tag-2"><span>🛡 Firewall</span></div>
+        <div class="orb-tag tag-3"><span>🔍 OSINT</span></div>
+        <div class="orb-tag tag-4"><span>⚡ Pentest</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT SECTION -->
+
+  <!-- ── ABOUT (bento grid) ── -->
   <section class="about" id="about">
-    <div class="section-header">
-      <span class="section-tag">// KURS HAQIDA</span>
-      <h2>Nima uchun <span class="accent">CyberAcademy?</span></h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-card">
-        <div class="card-icon">⚡</div>
+    <div class="section-label">// NIMA UCHUN BIZNI TANLASH</div>
+    <h2 class="section-title">CyberAcademy <span class="gradient-text">afzalliklari</span></h2>
+
+    <div class="bento">
+      <div class="bento-card b-wide glow-green">
+        <div class="bento-icon">⚡</div>
         <h3>Intensiv o'qitish</h3>
-        <p>Har kuni amaliy mashqlar va real loyihalar ustida ishlaysiz</p>
+        <p>Har kuni amaliy mashqlar, real CTF musobaqalari va jonli lab muhiti</p>
+        <div class="bento-tag">Amaliyot 100%</div>
       </div>
-      <div class="about-card">
-        <div class="card-icon">🔒</div>
+      <div class="bento-card glow-blue">
+        <div class="bento-icon">🏆</div>
         <h3>Sertifikat</h3>
-        <p>Kurs oxirida xalqaro tan olingan sertifikat olasiz</p>
+        <p>Xalqaro tan olingan sertifikat</p>
       </div>
-      <div class="about-card">
-        <div class="card-icon">🌐</div>
-        <h3>Onlayn + Oflayn</h3>
-        <p>Istalgan joydan o'qish imkoniyati, jonli darslar</p>
+      <div class="bento-card glow-purple">
+        <div class="bento-icon">🌐</div>
+        <h3>Online + Offline</h3>
+        <p>Istalgan joydan jonli darslar</p>
       </div>
-      <div class="about-card">
-        <div class="card-icon">💼</div>
-        <h3>Ish joyi</h3>
-        <p>Kurs tugagach ish topishda to'liq yordam beramiz</p>
+      <div class="bento-card glow-blue">
+        <div class="bento-icon">💼</div>
+        <h3>Ish kafolati</h3>
+        <p>Kurs oxirida ish topishda to'liq ko'mak</p>
+      </div>
+      <div class="bento-card b-wide glow-purple">
+        <div class="bento-icon">👨‍💻</div>
+        <h3>Tajribali mentorlar</h3>
+        <p>Bug bounty hunter va penetration tester mentorlar bilan bevosita ishlaysiz</p>
+        <div class="mentor-avatars">
+          <div class="m-av">M</div>
+          <div class="m-av">A</div>
+          <div class="m-av">J</div>
+          <span>+5 mentor</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FEATURES SECTION -->
-  <section class="features" id="features">
-    <div class="section-header">
-      <span class="section-tag">// DASTUR</span>
-      <h2>Nimalar <span class="accent">o'rganasiz?</span></h2>
-    </div>
-    <div class="features-list">
-      <div class="feature-item">
-        <span class="feature-num">01</span>
-        <div class="feature-info">
+  <!-- ── CURRICULUM ── -->
+  <section class="curriculum" id="curriculum">
+    <div class="section-label">// O'QUV DASTURI</div>
+    <h2 class="section-title">Nimalar <span class="gradient-text">o'rganasiz?</span></h2>
+
+    <div class="cur-grid">
+      <div class="cur-card" style="--i:0">
+        <div class="cur-num">01</div>
+        <div class="cur-body">
           <h4>Network Security</h4>
-          <p>Tarmoq xavfsizligi asoslari va protokollar</p>
+          <p>Tarmoq xavfsizligi asoslari, protokollar, firewall sozlash</p>
+          <div class="cur-bar"><div class="cur-fill" style="--w:90%"></div></div>
         </div>
-        <div class="feature-bar"><div class="feature-fill" style="width:90%"></div></div>
       </div>
-      <div class="feature-item">
-        <span class="feature-num">02</span>
-        <div class="feature-info">
+      <div class="cur-card" style="--i:1">
+        <div class="cur-num">02</div>
+        <div class="cur-body">
           <h4>Ethical Hacking</h4>
-          <p>Qonuniy tarzda zaifliklarni topish</p>
+          <p>Qonuniy tarzda zaifliklarni topish va hisobot yozish</p>
+          <div class="cur-bar"><div class="cur-fill" style="--w:85%"></div></div>
         </div>
-        <div class="feature-bar"><div class="feature-fill" style="width:85%"></div></div>
       </div>
-      <div class="feature-item">
-        <span class="feature-num">03</span>
-        <div class="feature-info">
+      <div class="cur-card" style="--i:2">
+        <div class="cur-num">03</div>
+        <div class="cur-body">
           <h4>Penetration Testing</h4>
-          <p>Tizimlarni sinash va hisobot yozish</p>
+          <p>Tizimlarni sinash, Metasploit, Burp Suite</p>
+          <div class="cur-bar"><div class="cur-fill" style="--w:80%"></div></div>
         </div>
-        <div class="feature-bar"><div class="feature-fill" style="width:80%"></div></div>
       </div>
-      <div class="feature-item">
-        <span class="feature-num">04</span>
-        <div class="feature-info">
+      <div class="cur-card" style="--i:3">
+        <div class="cur-num">04</div>
+        <div class="cur-body">
           <h4>Web App Security</h4>
-          <p>OWASP Top 10, SQL injection, XSS</p>
+          <p>OWASP Top 10, SQL injection, XSS, CSRF hujumlar</p>
+          <div class="cur-bar"><div class="cur-fill" style="--w:88%"></div></div>
         </div>
-        <div class="feature-bar"><div class="feature-fill" style="width:88%"></div></div>
       </div>
-      <div class="feature-item">
-        <span class="feature-num">05</span>
-        <div class="feature-info">
+      <div class="cur-card" style="--i:4">
+        <div class="cur-num">05</div>
+        <div class="cur-body">
           <h4>Malware Analysis</h4>
-          <p>Zararli dasturlarni tahlil qilish</p>
+          <p>Zararli dasturlarni tahlil qilish va oldini olish</p>
+          <div class="cur-bar"><div class="cur-fill" style="--w:75%"></div></div>
         </div>
-        <div class="feature-bar"><div class="feature-fill" style="width:75%"></div></div>
       </div>
-      <div class="feature-item">
-        <span class="feature-num">06</span>
-        <div class="feature-info">
-          <h4>OSINT & Forensics</h4>
-          <p>Ochiq ma'lumotlar va raqamli kriminalistika</p>
+      <div class="cur-card" style="--i:5">
+        <div class="cur-num">06</div>
+        <div class="cur-body">
+          <h4>OSINT &amp; Forensics</h4>
+          <p>Ochiq ma'lumotlar razvedkasi va raqamli kriminalistika</p>
+          <div class="cur-bar"><div class="cur-fill" style="--w:82%"></div></div>
         </div>
-        <div class="feature-bar"><div class="feature-fill" style="width:82%"></div></div>
+      </div>
+    </div>
+
+    <!-- tech tags scroll -->
+    <div class="tags-scroll-wrap">
+      <div class="tags-scroll">
+        <span>Kali Linux</span><span>Metasploit</span><span>Burp Suite</span>
+        <span>Wireshark</span><span>Nmap</span><span>OSINT</span>
+        <span>Python</span><span>CTF</span><span>Docker</span>
+        <span>Bash</span><span>SQLmap</span><span>Hydra</span>
+        <span>Kali Linux</span><span>Metasploit</span><span>Burp Suite</span>
+        <span>Wireshark</span><span>Nmap</span><span>OSINT</span>
       </div>
     </div>
   </section>
 
-  <!-- REGISTER SECTION -->
+
+  <!-- ── REGISTER ── -->
   <section class="register" id="register">
-    <div class="register-wrapper">
-      <div class="register-left">
-        <span class="section-tag">// RO'YXATDAN O'TISH</span>
-        <h2>Kursga <span class="accent">qo'shiling!</span></h2>
-        <p>Ma'lumotlaringizni qoldiring, biz siz bilan bog'lanamiz. Joylar cheklangan!</p>
-        <div class="register-info">
-          <div class="info-item">
-            <span class="info-icon">📅</span>
-            <span>Kurs boshlanishi: <strong>1-iyul, 2024</strong></span>
+    <div class="reg-wrapper">
+
+      <div class="reg-info">
+        <div class="section-label">// RO'YXATDAN O'TISH</div>
+        <h2 class="section-title">Kursga <span class="gradient-text">qo'shiling!</span></h2>
+        <p class="reg-desc">Ma'lumotlaringizni qoldiring — biz 24 soat ichida siz bilan bog'lanamiz. Joylar juda cheklangan!</p>
+
+        <div class="info-cards">
+          <div class="info-card">
+            <div class="ic-icon">📅</div>
+            <div>
+              <div class="ic-label">Boshlanishi</div>
+              <div class="ic-val">1-iyul, 2024</div>
+            </div>
           </div>
-          <div class="info-item">
-            <span class="info-icon">⏰</span>
-            <span>Dars vaqti: <strong>18:00 — 21:00</strong></span>
+          <div class="info-card">
+            <div class="ic-icon">⏰</div>
+            <div>
+              <div class="ic-label">Dars vaqti</div>
+              <div class="ic-val">18:00 — 21:00</div>
+            </div>
           </div>
-          <div class="info-item">
-            <span class="info-icon">💰</span>
-            <span>Narx: <strong>499,000 so'm / oy</strong></span>
+          <div class="info-card">
+            <div class="ic-icon">💰</div>
+            <div>
+              <div class="ic-label">Narx</div>
+              <div class="ic-val">499 000 so'm/oy</div>
+            </div>
           </div>
-          <div class="info-item">
-            <span class="info-icon">👥</span>
-            <span>Guruh hajmi: <strong>max 20 kishi</strong></span>
+          <div class="info-card">
+            <div class="ic-icon">👥</div>
+            <div>
+              <div class="ic-label">Guruh</div>
+              <div class="ic-val">max 20 kishi</div>
+            </div>
           </div>
+        </div>
+
+        <div class="seats-bar-wrap">
+          <div class="seats-label">
+            <span>Band bo'lgan joylar</span>
+            <span class="seats-count">16 / 20</span>
+          </div>
+          <div class="seats-bar">
+            <div class="seats-fill"></div>
+          </div>
+          <p class="seats-warn">⚠ Atigi 4 ta joy qoldi!</p>
         </div>
       </div>
 
-      <div class="register-right">
-        <div class="form-card">
-          <div class="form-header">
-            <div class="form-title-icon">🔐</div>
-            <h3>Ro'yxatdan o'tish</h3>
-            <p>Barcha maydonlarni to'ldiring</p>
+      <!-- FORM -->
+      <div class="reg-form-wrap">
+        <div class="form-glass">
+          <div class="fg-shine"></div>
+
+          <div class="fg-head">
+            <div class="fg-icon-wrap">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path d="M16 2L4 8v10c0 7.4 5.1 14.3 12 16 6.9-1.7 12-8.6 12-16V8L16 2z" fill="url(#lg2)"/>
+                <path d="M11 16l4 4 6-6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="lg2" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#00ff88"/><stop offset="1" stop-color="#00b4d8"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div>
+              <h3>Ariza qoldiring</h3>
+              <p>Bepul konsultatsiya uchun</p>
+            </div>
           </div>
 
-          <form id="registerForm">
-            <div class="form-group">
-              <label for="name">
-                <span class="label-icon">👤</span> To'liq ismingiz
-              </label>
-              <div class="input-wrapper">
-                <input 
-                  type="text" 
-                  id="name" 
-                  name="name"
-                  placeholder="Masalan: Abdulloh Karimov"
-                  required
-                  autocomplete="off"
-                />
-                <span class="input-focus-line"></span>
+          <form id="registerForm" autocomplete="off" novalidate>
+            <div class="fg-field" id="nameField">
+              <label for="name">To'liq ismingiz</label>
+              <div class="field-inner">
+                <svg class="fi-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                <input type="text" id="name" placeholder="Abdulloh Karimov" required/>
               </div>
+              <span class="field-err" id="nameErr"></span>
             </div>
 
-            <div class="form-group">
-              <label for="phone">
-                <span class="label-icon">📱</span> Telefon raqamingiz
-              </label>
-              <div class="input-wrapper phone-wrapper">
-                <span class="phone-prefix">+998</span>
-                <input 
-                  type="tel" 
-                  id="phone" 
-                  name="phone"
-                  placeholder="90 123 45 67"
-                  required
-                  maxlength="12"
-                  autocomplete="off"
-                />
-                <span class="input-focus-line"></span>
+            <div class="fg-field" id="phoneField">
+              <label for="phone">Telefon raqamingiz</label>
+              <div class="field-inner">
+                <span class="fi-prefix">+998</span>
+                <input type="tel" id="phone" placeholder="90 123 45 67" required maxlength="12"/>
               </div>
+              <span class="field-err" id="phoneErr"></span>
             </div>
 
-            <button type="submit" class="submit-btn" id="submitBtn">
+            <button type="submit" class="fg-submit" id="submitBtn">
               <span class="btn-text">Ro'yxatdan o'tish</span>
               <span class="btn-loader" style="display:none">
-                <span class="loader-dot"></span>
-                <span class="loader-dot"></span>
-                <span class="loader-dot"></span>
+                <span></span><span></span><span></span>
               </span>
-              <svg class="btn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </button>
           </form>
+
+          <p class="fg-note">🔒 Ma'lumotlaringiz xavfsiz saqlanadi</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SUCCESS MODAL -->
+  <!-- ── SUCCESS MODAL ── -->
   <div class="modal-overlay" id="modalOverlay">
-    <div class="modal">
-      <div class="modal-icon-wrapper">
-        <div class="modal-ring"></div>
-        <span class="modal-icon">✅</span>
+    <div class="modal-box">
+      <button class="modal-x" id="modalClose">✕</button>
+      <div class="modal-burst">
+        <div class="mb-ring r1"></div>
+        <div class="mb-ring r2"></div>
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="30" fill="url(#mgl)"/>
+          <path d="M20 32l9 9 15-15" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="mgl" x1="2" y1="2" x2="62" y2="62" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#00ff88"/><stop offset="1" stop-color="#00b4d8"/>
+            </linearGradient>
+          </defs>
+        </svg>
       </div>
       <h3>Tabriklaymiz! 🎉</h3>
-      <p>Siz muvaffaqiyatli ro'yxatdan o'tdingiz!</p>
-      <p class="modal-sub">Tez orada siz bilan bog'lanamiz.</p>
+      <p>Siz muvaffaqiyatli ro'yxatdan o'tdingiz. Tez orada siz bilan bog'lanamiz!</p>
       <div class="modal-divider"></div>
-      <p class="telegram-prompt">Yangiliklar va dars jadvalidan xabardor bo'lish uchun:</p>
-      <a href="https://t.me/cyberacademy_uz" target="_blank" class="telegram-btn">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.026 9.553c-.148.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.89.668z"/></svg>
-        Telegram kanalimizga o'tish
+      <p class="modal-tg-txt">Yangiliklar uchun Telegram kanalimizga qo'shiling:</p>
+      <a href="https://t.me/cyberacademy_uz" target="_blank" class="modal-tg-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-2.026 9.553c-.148.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.89.668z"/></svg>
+        Telegram kanalga o'tish
       </a>
-      <button class="modal-close" id="modalClose">Yopish</button>
+      <button class="modal-dismiss" id="modalDismiss">Yopish</button>
     </div>
   </div>
 
-  <!-- FOOTER -->
+  <!-- ── FOOTER ── -->
   <footer class="footer">
-    <div class="footer-content">
-      <div class="logo">
-        <span class="logo-icon">🛡️</span>
-        <span class="logo-text">Cyber<span class="accent">Academy</span></span>
-      </div>
-      <p>© 2024 CyberAcademy. Barcha huquqlar himoyalangan.</p>
+    <div class="footer-inner">
+      <a href="#" class="logo">
+        <div class="logo-mark">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L4 7v8c0 5.55 4.27 10.74 10 12 5.73-1.26 10-6.45 10-12V7L14 2z" fill="url(#flg)"/>
+            <path d="M10 14l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs><linearGradient id="flg" x1="4" y1="2" x2="24" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#00ff88"/><stop offset="1" stop-color="#00b4d8"/></linearGradient></defs>
+          </svg>
+        </div>
+        <span>Cyber<b>Academy</b></span>
+      </a>
+      <p class="footer-copy">© 2024 CyberAcademy. Barcha huquqlar himoyalangan.</p>
       <div class="footer-links">
         <a href="https://t.me/cyberacademy_uz" target="_blank">Telegram</a>
         <a href="#">Instagram</a>

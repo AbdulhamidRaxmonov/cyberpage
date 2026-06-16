@@ -1,100 +1,196 @@
-// ============================================================
-//  CyberAcademy — script.js
-//  Telegram Bot Token & Chat ID sozlamalari
-// ============================================================
+/* ============================================================
+   CyberAcademy — script.js
+   Telegram: Bot & Chat settings
+============================================================ */
 const BOT_TOKEN = '8858737351:AAEY7YiD2kOzktwZpJ_pBKMk7niU_uAIHIo';
 const CHAT_ID   = '8709273671';
 
-// ============================================================
-//  1. MATRIX RAIN ANIMATION
-// ============================================================
-(function initMatrix() {
-  const canvas = document.getElementById('matrix');
-  const ctx    = canvas.getContext('2d');
+/* ============================================================
+   1. NAVBAR — scroll effect + burger
+============================================================ */
+const navbar = document.getElementById('navbar');
+const burger = document.getElementById('burger');
+const drawer = document.getElementById('drawer');
 
-  function resize() {
-    canvas.width  = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  const chars  = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()アイウエオカキクケコサシスセソ';
-  const fontSize = 14;
-  let columns  = Math.floor(canvas.width / fontSize);
-  let drops    = Array(columns).fill(1);
-
-  function draw() {
-    ctx.fillStyle = 'rgba(3,10,15,0.05)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#00ff88';
-    ctx.font      = fontSize + 'px Share Tech Mono';
-
-    for (let i = 0; i < drops.length; i++) {
-      const ch = chars[Math.floor(Math.random() * chars.length)];
-      ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
-      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-      drops[i]++;
-    }
-  }
-
-  setInterval(draw, 50);
-  window.addEventListener('resize', () => {
-    resize();
-    columns = Math.floor(canvas.width / fontSize);
-    drops   = Array(columns).fill(1);
-  });
-})();
-
-// ============================================================
-//  2. FLOATING PARTICLES
-// ============================================================
-(function initParticles() {
-  const container = document.getElementById('particles');
-  const count = 40;
-
-  for (let i = 0; i < count; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    const size = Math.random() * 3 + 1;
-    p.style.cssText = `
-      left: ${Math.random() * 100}%;
-      width: ${size}px;
-      height: ${size}px;
-      animation-duration: ${Math.random() * 15 + 10}s;
-      animation-delay: ${Math.random() * 10}s;
-      opacity: 0;
-    `;
-    container.appendChild(p);
-  }
-})();
-
-// ============================================================
-//  3. PHONE INPUT FORMATTER  (+998 XX XXX XX XX)
-// ============================================================
-document.getElementById('phone').addEventListener('input', function () {
-  let val = this.value.replace(/\D/g, '');
-  if (val.length > 9) val = val.slice(0, 9);
-
-  let formatted = '';
-  if (val.length > 0) formatted += val.slice(0, 2);
-  if (val.length > 2) formatted += ' ' + val.slice(2, 5);
-  if (val.length > 5) formatted += ' ' + val.slice(5, 7);
-  if (val.length > 7) formatted += ' ' + val.slice(7, 9);
-  this.value = formatted;
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
 });
 
-// ============================================================
-//  4. TELEGRAM BOT — xabar yuborish
-// ============================================================
+burger.addEventListener('click', () => {
+  drawer.classList.toggle('open');
+});
+
+// close drawer when a link is clicked
+document.querySelectorAll('.drawer-link').forEach(link => {
+  link.addEventListener('click', () => drawer.classList.remove('open'));
+});
+
+/* ============================================================
+   2. MATRIX RAIN
+============================================================ */
+(function initMatrix() {
+  const canvas = document.getElementById('matrix');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, cols, drops;
+
+  function setup() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    cols  = Math.floor(W / 14);
+    drops = Array(cols).fill(1);
+  }
+  setup();
+  window.addEventListener('resize', setup);
+
+  const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%アイウエオカキクケコ';
+  setInterval(() => {
+    ctx.fillStyle = 'rgba(4,12,18,0.05)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#00ff88';
+    ctx.font = '13px Share Tech Mono';
+    for (let i = 0; i < drops.length; i++) {
+      ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * 14, drops[i] * 14);
+      if (drops[i] * 14 > H && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }, 50);
+})();
+
+/* ============================================================
+   3. FLOATING PARTICLES
+============================================================ */
+(function initParticles() {
+  const wrap = document.getElementById('particles');
+  if (!wrap) return;
+  for (let i = 0; i < 45; i++) {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    const s = Math.random() * 2.5 + 0.5;
+    el.style.cssText =
+      `left:${Math.random()*100}%;` +
+      `width:${s}px;height:${s}px;` +
+      `animation-duration:${Math.random()*14+10}s;` +
+      `animation-delay:${Math.random()*12}s;`;
+    wrap.appendChild(el);
+  }
+})();
+
+/* ============================================================
+   4. ANIMATED COUNTERS
+============================================================ */
+function animateCounters() {
+  document.querySelectorAll('.counter-val').forEach(el => {
+    const target = +el.dataset.target;
+    const dur    = 1800;
+    const step   = 16;
+    const steps  = dur / step;
+    let cur = 0;
+    const inc = target / steps;
+    const t = setInterval(() => {
+      cur = Math.min(cur + inc, target);
+      el.textContent = Math.floor(cur);
+      if (cur >= target) clearInterval(t);
+    }, step);
+  });
+}
+
+/* ============================================================
+   5. SCROLL REVEAL — Intersection Observer
+============================================================ */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('visible');
+
+    // trigger counter animation when hero section visible
+    if (entry.target.classList.contains('counters')) animateCounters();
+
+    // trigger progress bar fills in curriculum
+    entry.target.querySelectorAll?.('.cur-fill').forEach(bar => {
+      bar.classList.add('animated');
+    });
+
+    // seats bar
+    const seat = entry.target.querySelector?.('.seats-fill');
+    if (seat) seat.style.animationPlayState = 'running';
+
+    revealObs.unobserve(entry.target);
+  });
+}, { threshold: 0.15 });
+
+// Observe elements
+const toReveal = [
+  '.counters',
+  '.bento-card',
+  '.cur-card',
+  '.cur-grid',
+  '.info-card',
+  '.seats-bar-wrap',
+];
+toReveal.forEach(sel => {
+  document.querySelectorAll(sel).forEach(el => {
+    el.style.opacity    = '0';
+    el.style.transform  = 'translateY(28px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    el.style.transitionDelay = '0s';
+    revealObs.observe(el);
+  });
+});
+
+// stagger bento cards
+document.querySelectorAll('.bento-card').forEach((el, i) => {
+  el.style.transitionDelay = `${i * 0.07}s`;
+});
+document.querySelectorAll('.info-card').forEach((el, i) => {
+  el.style.transitionDelay = `${i * 0.06}s`;
+});
+
+// mark visible
+const markObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity   = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+toReveal.forEach(sel => {
+  document.querySelectorAll(sel).forEach(el => markObs.observe(el));
+});
+
+/* ============================================================
+   6. CURSOR SPOTLIGHT on form card
+============================================================ */
+const formGlass = document.querySelector('.form-glass');
+if (formGlass) {
+  formGlass.addEventListener('mousemove', e => {
+    const r = formGlass.getBoundingClientRect();
+    formGlass.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    formGlass.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+}
+
+/* ============================================================
+   7. PHONE INPUT FORMATTER
+============================================================ */
+document.getElementById('phone').addEventListener('input', function () {
+  let v = this.value.replace(/\D/g, '').slice(0, 9);
+  let f = '';
+  if (v.length > 0) f += v.slice(0, 2);
+  if (v.length > 2) f += ' ' + v.slice(2, 5);
+  if (v.length > 5) f += ' ' + v.slice(5, 7);
+  if (v.length > 7) f += ' ' + v.slice(7, 9);
+  this.value = f;
+});
+
+/* ============================================================
+   8. TELEGRAM SEND
+============================================================ */
 async function sendToTelegram(name, phone) {
   const now  = new Date();
-  const time = now.toLocaleString('uz-UZ', {
-    timeZone: 'Asia/Tashkent',
-    dateStyle: 'short',
-    timeStyle: 'short'
-  });
-
+  const time = now.toLocaleString('uz-UZ', { timeZone:'Asia/Tashkent', dateStyle:'short', timeStyle:'short' });
   const text =
     `🛡️ *CyberAcademy — Yangi ro'yxat!*\n\n` +
     `👤 *Ism:* ${name}\n` +
@@ -102,220 +198,137 @@ async function sendToTelegram(name, phone) {
     `🕐 *Vaqt:* ${time}\n\n` +
     `✅ Yangi talabgor kursga qo'shilmoqchi!`;
 
-  const url  = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-  const body = JSON.stringify({
-    chat_id    : CHAT_ID,
-    text       : text,
-    parse_mode : 'Markdown'
+  const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    method : 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body   : JSON.stringify({ chat_id: CHAT_ID, text, parse_mode: 'Markdown' })
   });
-
-  const response = await fetch(url, {
-    method  : 'POST',
-    headers : { 'Content-Type': 'application/json' },
-    body    : body
-  });
-
-  if (!response.ok) {
-    const err = await response.json();
-    throw new Error(err.description || 'Telegram xatosi');
+  if (!res.ok) {
+    const e = await res.json();
+    throw new Error(e.description || 'Telegram xatosi');
   }
-  return await response.json();
 }
 
-// ============================================================
-//  5. FORM SUBMIT
-// ============================================================
+/* ============================================================
+   9. FORM SUBMIT
+============================================================ */
 const form      = document.getElementById('registerForm');
 const submitBtn = document.getElementById('submitBtn');
 const btnText   = submitBtn.querySelector('.btn-text');
 const btnLoader = submitBtn.querySelector('.btn-loader');
 const btnArrow  = submitBtn.querySelector('.btn-arrow');
 
-form.addEventListener('submit', async function (e) {
+form.addEventListener('submit', async e => {
   e.preventDefault();
+  clearErrors();
 
   const name  = document.getElementById('name').value.trim();
   const phone = document.getElementById('phone').value.trim();
+  let ok = true;
 
-  // --- Validation ---
   if (!name || name.length < 3) {
-    shakeInput('name', "Iltimos, to'liq ismingizni kiriting");
-    return;
+    setError('nameField', 'nameErr', "Iltimos, to'liq ismingizni kiriting");
+    ok = false;
   }
-  const digits = phone.replace(/\D/g, '');
-  if (digits.length < 9) {
-    shakeInput('phone', "Telefon raqamini to'liq kiriting");
-    return;
+  if (phone.replace(/\D/g,'').length < 9) {
+    setError('phoneField', 'phoneErr', "Telefon raqamini to'liq kiriting");
+    ok = false;
   }
+  if (!ok) return;
 
-  // --- Loading state ---
   setLoading(true);
-
   try {
     await sendToTelegram(name, phone);
     form.reset();
     showModal();
-  } catch (err) {
-    console.error(err);
-    showErrorToast('Xatolik yuz berdi. Qaytadan urinib ko\'ring.');
+  } catch {
+    showToast('❌ Xatolik yuz berdi. Qaytadan urinib ko\'ring.');
   } finally {
     setLoading(false);
   }
 });
 
-function setLoading(state) {
-  submitBtn.disabled = state;
-  btnText.style.display  = state ? 'none' : 'inline';
-  btnLoader.style.display = state ? 'flex' : 'none';
-  btnArrow.style.display  = state ? 'none' : 'inline';
+function setLoading(on) {
+  submitBtn.disabled      = on;
+  btnText.style.display   = on ? 'none' : 'inline';
+  btnLoader.style.display = on ? 'flex' : 'none';
+  btnArrow.style.display  = on ? 'none' : 'inline';
 }
 
-// ============================================================
-//  6. INPUT SHAKE (xato animatsiyasi)
-// ============================================================
-function shakeInput(id, msg) {
-  const wrapper = document.getElementById(id).closest('.input-wrapper');
-  const input   = document.getElementById(id);
-
-  input.style.borderColor = '#ff4444';
-  wrapper.style.animation  = 'none';
-  wrapper.offsetHeight; // reflow
-  wrapper.style.animation  = 'shake 0.4s ease';
-
-  // Avvalgi xato xabarini o'chirish
-  const old = wrapper.parentElement.querySelector('.error-msg');
-  if (old) old.remove();
-
-  const span = document.createElement('span');
-  span.className = 'error-msg';
-  span.style.cssText = 'color:#ff4444;font-size:12px;margin-top:6px;display:block;font-family:var(--font-mono)';
-  span.textContent = '⚠ ' + msg;
-  wrapper.parentElement.appendChild(span);
-
-  input.addEventListener('focus', () => {
-    input.style.borderColor = '';
-    span.remove();
+function setError(fieldId, errId, msg) {
+  document.getElementById(fieldId).classList.add('has-error');
+  document.getElementById(errId).textContent = '⚠ ' + msg;
+  document.getElementById(fieldId).querySelector('input').addEventListener('focus', () => {
+    document.getElementById(fieldId).classList.remove('has-error');
+    document.getElementById(errId).textContent = '';
   }, { once: true });
 }
 
-// Shake keyframe qo'shish
-const styleEl = document.createElement('style');
-styleEl.textContent = `
-  @keyframes shake {
-    0%,100% { transform: translateX(0); }
-    20%      { transform: translateX(-8px); }
-    40%      { transform: translateX(8px); }
-    60%      { transform: translateX(-5px); }
-    80%      { transform: translateX(5px); }
-  }
-`;
-document.head.appendChild(styleEl);
-
-// ============================================================
-//  7. MODAL
-// ============================================================
-const modalOverlay = document.getElementById('modalOverlay');
-const modalClose   = document.getElementById('modalClose');
-
-function showModal() {
-  modalOverlay.classList.add('show');
-  document.body.style.overflow = 'hidden';
+function clearErrors() {
+  document.querySelectorAll('.fg-field').forEach(f => f.classList.remove('has-error'));
+  document.querySelectorAll('.field-err').forEach(e => e.textContent = '');
 }
 
+/* ============================================================
+   10. MODAL
+============================================================ */
+const overlay  = document.getElementById('modalOverlay');
+const closeBtn = document.getElementById('modalClose');
+const dismiss  = document.getElementById('modalDismiss');
+
+function showModal() {
+  overlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
 function hideModal() {
-  modalOverlay.classList.remove('show');
+  overlay.classList.remove('show');
   document.body.style.overflow = '';
 }
 
-modalClose.addEventListener('click', hideModal);
-modalOverlay.addEventListener('click', function (e) {
-  if (e.target === modalOverlay) hideModal();
-});
-document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') hideModal();
-});
+closeBtn.addEventListener('click', hideModal);
+dismiss.addEventListener('click', hideModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) hideModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideModal(); });
 
-// ============================================================
-//  8. ERROR TOAST
-// ============================================================
-function showErrorToast(msg) {
-  const existing = document.querySelector('.error-toast');
-  if (existing) existing.remove();
-
-  const toast = document.createElement('div');
-  toast.className = 'error-toast';
-  toast.style.cssText = `
-    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
-    background: #1a0a0a; border: 1px solid #ff4444; color: #ff8888;
-    padding: 14px 28px; border-radius: 10px; font-family: var(--font-mono);
-    font-size: 13px; z-index: 9999; animation: toastIn 0.3s ease;
-    box-shadow: 0 8px 24px rgba(255,0,0,0.2);
+/* ============================================================
+   11. ERROR TOAST
+============================================================ */
+function showToast(msg) {
+  document.querySelector('.err-toast')?.remove();
+  const t = document.createElement('div');
+  t.className = 'err-toast';
+  t.style.cssText = `
+    position:fixed; bottom:28px; left:50%; transform:translateX(-50%);
+    background:rgba(20,5,5,.95); border:1px solid #f87171; color:#fca5a5;
+    padding:12px 24px; border-radius:12px; font-size:13px;
+    font-family:var(--f-mono); z-index:9999;
+    backdrop-filter:blur(12px);
+    animation:toastIn .3s ease;
+    box-shadow:0 8px 32px rgba(248,113,113,.2);
   `;
-  toast.innerHTML = '❌ ' + msg;
-  document.body.appendChild(toast);
-
-  const toastStyle = document.createElement('style');
-  toastStyle.textContent = `@keyframes toastIn { from { opacity:0; transform: translateX(-50%) translateY(20px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }`;
-  document.head.appendChild(toastStyle);
-
-  setTimeout(() => toast.remove(), 4000);
+  t.textContent = msg;
+  document.body.appendChild(t);
+  const s = document.createElement('style');
+  s.textContent = `@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(12px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}`;
+  document.head.appendChild(s);
+  setTimeout(() => t.remove(), 4000);
 }
 
-// ============================================================
-//  9. SCROLL REVEAL (Intersection Observer)
-// ============================================================
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity    = '1';
-      entry.target.style.transform  = 'translateY(0)';
-    }
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.about-card, .feature-item, .info-item').forEach(el => {
-  el.style.cssText += 'opacity:0; transform:translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease;';
-  observer.observe(el);
-});
-
-// ============================================================
-//  10. TYPING EFFECT — hero badge
-// ============================================================
-(function typingEffect() {
-  const texts = [
-    'Yangi guruh boshlanyapti — 2024',
-    'Faqat 20 ta joy bor!',
-    'Hoziroq ro\'yxatdan o\'ting!'
-  ];
-  let ti = 0, ci = 0, deleting = false;
-  const el = document.querySelector('.badge');
+/* ============================================================
+   12. TYPING BADGE
+============================================================ */
+(function typingBadge() {
+  const texts = ["Yangi guruh — 2024", "Faqat 20 ta joy!", "Hoziroq ro'yxatdan o'ting!"];
+  const el = document.querySelector('.pill-text');
   if (!el) return;
-
-  const dot  = el.querySelector('.badge-dot');
-  let   base = '';
-
-  function type() {
+  let ti = 0, ci = 0, del = false;
+  function tick() {
     const full = texts[ti];
-
-    if (!deleting) {
-      base = full.slice(0, ++ci);
-    } else {
-      base = full.slice(0, --ci);
-    }
-
-    // badge-dot ni saqlagan holda matni yangilash
-    el.innerHTML = '';
-    el.appendChild(dot);
-    el.append(' ' + base);
-
-    if (!deleting && ci === full.length) {
-      setTimeout(() => { deleting = true; }, 2200);
-    } else if (deleting && ci === 0) {
-      deleting = false;
-      ti = (ti + 1) % texts.length;
-    }
-
-    setTimeout(type, deleting ? 40 : 80);
+    ci = del ? ci - 1 : ci + 1;
+    el.textContent = full.slice(0, ci);
+    if (!del && ci === full.length) { setTimeout(() => { del = true; }, 2200); }
+    else if (del && ci === 0) { del = false; ti = (ti + 1) % texts.length; }
+    setTimeout(tick, del ? 35 : 75);
   }
-  setTimeout(type, 1000);
+  setTimeout(tick, 900);
 })();
