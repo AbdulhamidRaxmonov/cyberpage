@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CyberAcademy | Kiberxavfsizlik Kursi</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Matrix rain canvas -->
+  <canvas id="matrix"></canvas>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span class="logo-text">Cyber<span class="accent">Academy</span></span>
+    </div>
+    <nav class="nav">
+      <a href="#about">Kurs haqida</a>
+      <a href="#features">Nimalar o'rganasiz</a>
+      <a href="#register">Ro'yxatdan o'tish</a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Yangi guruh boshlanyapti — 2024
+      </div>
+      <h1 class="hero-title">
+        <span class="glitch" data-text="KIBERXAVFSIZLIK">KIBERXAVFSIZLIK</span>
+        <br/>
+        <span class="sub-title">Professional Kursi</span>
+      </h1>
+      <p class="hero-desc">
+        Haqiqiy xakerlardan himoyalanishni o'rganing. Ethical hacking, network security, 
+        penetration testing — barchasini amalda o'rganing.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Bitiruvchi</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">3 oy</span>
+          <span class="stat-label">Kurs davomiyligi</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Amaliyot</span>
+        </div>
+      </div>
+      <a href="#register" class="cta-btn">
+        <span>Ro'yxatdan o'tish</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-visual">
+      <div class="shield-wrapper">
+        <div class="shield-ring ring-1"></div>
+        <div class="shield-ring ring-2"></div>
+        <div class="shield-ring ring-3"></div>
+        <div class="shield-icon">🛡️</div>
+        <div class="orbit-dot dot-1"></div>
+        <div class="orbit-dot dot-2"></div>
+        <div class="orbit-dot dot-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about" id="about">
+    <div class="section-header">
+      <span class="section-tag">// KURS HAQIDA</span>
+      <h2>Nima uchun <span class="accent">CyberAcademy?</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="card-icon">⚡</div>
+        <h3>Intensiv o'qitish</h3>
+        <p>Har kuni amaliy mashqlar va real loyihalar ustida ishlaysiz</p>
+      </div>
+      <div class="about-card">
+        <div class="card-icon">🔒</div>
+        <h3>Sertifikat</h3>
+        <p>Kurs oxirida xalqaro tan olingan sertifikat olasiz</p>
+      </div>
+      <div class="about-card">
+        <div class="card-icon">🌐</div>
+        <h3>Onlayn + Oflayn</h3>
+        <p>Istalgan joydan o'qish imkoniyati, jonli darslar</p>
+      </div>
+      <div class="about-card">
+        <div class="card-icon">💼</div>
+        <h3>Ish joyi</h3>
+        <p>Kurs tugagach ish topishda to'liq yordam beramiz</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <span class="section-tag">// DASTUR</span>
+      <h2>Nimalar <span class="accent">o'rganasiz?</span></h2>
+    </div>
+    <div class="features-list">
+      <div class="feature-item">
+        <span class="feature-num">01</span>
+        <div class="feature-info">
+          <h4>Network Security</h4>
+          <p>Tarmoq xavfsizligi asoslari va protokollar</p>
+        </div>
+        <div class="feature-bar"><div class="feature-fill" style="width:90%"></div></div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">02</span>
+        <div class="feature-info">
+          <h4>Ethical Hacking</h4>
+          <p>Qonuniy tarzda zaifliklarni topish</p>
+        </div>
+        <div class="feature-bar"><div class="feature-fill" style="width:85%"></div></div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">03</span>
+        <div class="feature-info">
+          <h4>Penetration Testing</h4>
+          <p>Tizimlarni sinash va hisobot yozish</p>
+        </div>
+        <div class="feature-bar"><div class="feature-fill" style="width:80%"></div></div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">04</span>
+        <div class="feature-info">
+          <h4>Web App Security</h4>
+          <p>OWASP Top 10, SQL injection, XSS</p>
+        </div>
+        <div class="feature-bar"><div class="feature-fill" style="width:88%"></div></div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">05</span>
+        <div class="feature-info">
+          <h4>Malware Analysis</h4>
+          <p>Zararli dasturlarni tahlil qilish</p>
+        </div>
+        <div class="feature-bar"><div class="feature-fill" style="width:75%"></div></div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">06</span>
+        <div class="feature-info">
+          <h4>OSINT & Forensics</h4>
+          <p>Ochiq ma'lumotlar va raqamli kriminalistika</p>
+        </div>
+        <div class="feature-bar"><div class="feature-fill" style="width:82%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER SECTION -->
+  <section class="register" id="register">
+    <div class="register-wrapper">
+      <div class="register-left">
+        <span class="section-tag">// RO'YXATDAN O'TISH</span>
+        <h2>Kursga <span class="accent">qo'shiling!</span></h2>
+        <p>Ma'lumotlaringizni qoldiring, biz siz bilan bog'lanamiz. Joylar cheklangan!</p>
+        <div class="register-info">
+          <div class="info-item">
+            <span class="info-icon">📅</span>
+            <span>Kurs boshlanishi: <strong>1-iyul, 2024</strong></span>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">⏰</span>
+            <span>Dars vaqti: <strong>18:00 — 21:00</strong></span>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">💰</span>
+            <span>Narx: <strong>499,000 so'm / oy</strong></span>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">👥</span>
+            <span>Guruh hajmi: <strong>max 20 kishi</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="register-right">
+        <div class="form-card">
+          <div class="form-header">
+            <div class="form-title-icon">🔐</div>
+            <h3>Ro'yxatdan o'tish</h3>
+            <p>Barcha maydonlarni to'ldiring</p>
+          </div>
+
+          <form id="registerForm">
+            <div class="form-group">
+              <label for="name">
+                <span class="label-icon">👤</span> To'liq ismingiz
+              </label>
+              <div class="input-wrapper">
+                <input 
+                  type="text" 
+                  id="name" 
+                  name="name"
+                  placeholder="Masalan: Abdulloh Karimov"
+                  required
+                  autocomplete="off"
+                />
+                <span class="input-focus-line"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">
+                <span class="label-icon">📱</span> Telefon raqamingiz
+              </label>
+              <div class="input-wrapper phone-wrapper">
+                <span class="phone-prefix">+998</span>
+                <input 
+                  type="tel" 
+                  id="phone" 
+                  name="phone"
+                  placeholder="90 123 45 67"
+                  required
+                  maxlength="12"
+                  autocomplete="off"
+                />
+                <span class="input-focus-line"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+              <span class="btn-text">Ro'yxatdan o'tish</span>
+              <span class="btn-loader" style="display:none">
+                <span class="loader-dot"></span>
+                <span class="loader-dot"></span>
+                <span class="loader-dot"></span>
+              </span>
+              <svg class="btn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-icon-wrapper">
+        <div class="modal-ring"></div>
+        <span class="modal-icon">✅</span>
+      </div>
+      <h3>Tabriklaymiz! 🎉</h3>
+      <p>Siz muvaffaqiyatli ro'yxatdan o'tdingiz!</p>
+      <p class="modal-sub">Tez orada siz bilan bog'lanamiz.</p>
+      <div class="modal-divider"></div>
+      <p class="telegram-prompt">Yangiliklar va dars jadvalidan xabardor bo'lish uchun:</p>
+      <a href="https://t.me/cyberacademy_uz" target="_blank" class="telegram-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.026 9.553c-.148.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.89.668z"/></svg>
+        Telegram kanalimizga o'tish
+      </a>
+      <button class="modal-close" id="modalClose">Yopish</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="logo">
+        <span class="logo-icon">🛡️</span>
+        <span class="logo-text">Cyber<span class="accent">Academy</span></span>
+      </div>
+      <p>© 2024 CyberAcademy. Barcha huquqlar himoyalangan.</p>
+      <div class="footer-links">
+        <a href="https://t.me/cyberacademy_uz" target="_blank">Telegram</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
